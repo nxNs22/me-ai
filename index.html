@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="tr" class="dark">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +12,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+    
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -38,84 +37,38 @@
     </script>
     <style>
         /* Custom Scrollbar */
-        
-         ::-webkit-scrollbar {
+        ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
-        
-         ::-webkit-scrollbar-track {
+        ::-webkit-scrollbar-track {
             background: transparent;
         }
-        
-         ::-webkit-scrollbar-thumb {
+        ::-webkit-scrollbar-thumb {
             background: rgba(156, 163, 175, 0.3);
             border-radius: 9999px;
         }
-        
-         ::-webkit-scrollbar-thumb:hover {
+        ::-webkit-scrollbar-thumb:hover {
             background: rgba(156, 163, 175, 0.5);
         }
+
         /* Markdown Content Styling */
-        
-        .markdown-body h1,
-        .markdown-body h2,
-        .markdown-body h3 {
+        .markdown-body h1, .markdown-body h2, .markdown-body h3 {
             font-weight: 700;
             margin-top: 1.25em;
             margin-bottom: 0.5em;
             color: inherit;
         }
-        
-        .markdown-body h1 {
-            font-size: 1.4rem;
-            border-bottom: 1px solid rgba(156, 163, 175, 0.2);
-            padding-bottom: 0.3em;
-        }
-        
-        .markdown-body h2 {
-            font-size: 1.2rem;
-            color: #818cf8;
-        }
-        
-        .dark .markdown-body h2 {
-            color: #a5b4fc;
-        }
-        
-        .markdown-body h3 {
-            font-size: 1.05rem;
-        }
-        
-        .markdown-body p {
-            margin-bottom: 0.75em;
-            line-height: 1.65;
-        }
-        
-        .markdown-body ul,
-        .markdown-body ol {
-            margin-left: 1.5em;
-            margin-bottom: 1em;
-            list-style-type: disc;
-        }
-        
-        .markdown-body ol {
-            list-style-type: decimal;
-        }
-        
-        .markdown-body li {
-            margin-bottom: 0.35em;
-            line-height: 1.6;
-        }
-        
-        .markdown-body strong {
-            font-weight: 600;
-            color: #4f46e5;
-        }
-        
-        .dark .markdown-body strong {
-            color: #c7d2fe;
-        }
-        
+        .markdown-body h1 { font-size: 1.4rem; border-bottom: 1px solid rgba(156,163,175,0.2); padding-bottom: 0.3em; }
+        .markdown-body h2 { font-size: 1.2rem; color: #818cf8; }
+        .dark .markdown-body h2 { color: #a5b4fc; }
+        .markdown-body h3 { font-size: 1.05rem; }
+        .markdown-body p { margin-bottom: 0.75em; line-height: 1.65; }
+        .markdown-body ul, .markdown-body ol { margin-left: 1.5em; margin-bottom: 1em; list-style-type: disc; }
+        .markdown-body ol { list-style-type: decimal; }
+        .markdown-body li { margin-bottom: 0.35em; line-height: 1.6; }
+        .markdown-body strong { font-weight: 600; color: #4f46e5; }
+        .dark .markdown-body strong { color: #c7d2fe; }
         .markdown-body blockquote {
             border-left: 3px solid #6366f1;
             padding-left: 1em;
@@ -123,33 +76,23 @@
             opacity: 0.85;
             font-style: italic;
         }
+
         /* Recording Pulse Animation */
-        
         @keyframes pulse-ring {
-            0% {
-                transform: scale(0.8);
-                opacity: 0.8;
-            }
-            100% {
-                transform: scale(2.2);
-                opacity: 0;
-            }
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2.2); opacity: 0; }
         }
-        
         .pulse-dot::before {
             content: '';
             position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
             background-color: #ef4444;
             border-radius: 50%;
             animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
         }
     </style>
 </head>
-
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col">
 
     <!-- Toast Notification Container -->
@@ -191,14 +134,13 @@
 
     <!-- Main Workspace -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
+        
         <!-- Browser Compatibility Alert (Hidden by default, shown if SpeechRecognition is missing) -->
         <div id="browser-warning" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
             <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
             <div class="text-sm text-amber-800 dark:text-amber-200">
                 <p class="font-semibold">Tarayıcı Ses Tanıma Uyarısı</p>
-                <p class="mt-0.5 opacity-90">Kullandığınız tarayıcı canlı konuşma tanıma (Web Speech API) özelliğini tam desteklemiyor olabilir. En iyi Romence/İngilizce canlı transkripsiyon deneyimi için <strong>Google Chrome</strong> veya <strong>Microsoft Edge</strong> kullanmanız
-                    önerilir. Dilerseniz metni aşağıdaki alana manuel olarak da yapıştırabilirsiniz.</p>
+                <p class="mt-0.5 opacity-90">Kullandığınız tarayıcı canlı konuşma tanıma (Web Speech API) özelliğini tam desteklemiyor olabilir. En iyi Romence/İngilizce canlı transkripsiyon deneyimi için <strong>Google Chrome</strong> veya <strong>Microsoft Edge</strong> kullanmanız önerilir. Dilerseniz metni aşağıdaki alana manuel olarak da yapıştırabilirsiniz.</p>
             </div>
         </div>
 
@@ -214,7 +156,8 @@
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <i data-lucide="book-open" class="w-4 h-4"></i>
                         </div>
-                        <input type="text" id="course-name" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm font-medium transition-all"
+                        <input type="text" id="course-name" 
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm font-medium transition-all"
                             placeholder="Örn: CS101 - Introduction to Algorithms">
                     </div>
                 </div>
@@ -228,7 +171,8 @@
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <i data-lucide="globe" class="w-4 h-4"></i>
                         </div>
-                        <select id="lecture-lang" class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm font-medium appearance-none cursor-pointer transition-all">
+                        <select id="lecture-lang" 
+                            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm font-medium appearance-none cursor-pointer transition-all">
                             <option value="ro-RO">🇷🇴 Romence (Romanian - ro-RO)</option>
                             <option value="en-US">🇺🇸 İngilizce (English - en-US)</option>
                         </select>
@@ -242,11 +186,11 @@
 
         <!-- Two Column Main Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
+            
             <!-- Left Column: Audio Recorder & Live Transcript (6 cols) -->
             <div class="lg:col-span-6 flex flex-col gap-6">
                 <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col h-full">
-
+                    
                     <!-- Section Header -->
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2.5">
@@ -270,12 +214,14 @@
 
                     <!-- Recorder Controls -->
                     <div class="grid grid-cols-2 gap-3 mb-5">
-                        <button id="btn-start" onclick="startRecording()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition-all cursor-pointer">
+                        <button id="btn-start" onclick="startRecording()" 
+                            class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition-all cursor-pointer">
                             <i data-lucide="mic" class="w-4 h-4"></i>
                             <span>Kaydı Başlat</span>
                         </button>
 
-                        <button id="btn-stop" onclick="stopRecording()" disabled class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 font-semibold text-sm transition-all cursor-not-allowed">
+                        <button id="btn-stop" onclick="stopRecording()" disabled
+                            class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 font-semibold text-sm transition-all cursor-not-allowed">
                             <i data-lucide="square" class="w-4 h-4"></i>
                             <span>Kaydı Durdur</span>
                         </button>
@@ -310,11 +256,13 @@
                     </div>
 
                     <!-- Main Editable Transcript Area -->
-                    <textarea id="transcript-box" rows="10" class="w-full flex-1 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm leading-relaxed resize-y transition-all"
+                    <textarea id="transcript-box" rows="10"
+                        class="w-full flex-1 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm leading-relaxed resize-y transition-all"
                         placeholder="Mikrofon kaydını başlattığınızda Romence veya İngilizce konuşmalar canlı olarak buraya yazılır. Dilerseniz elinizdeki bir ders metnini doğrudan buraya yapıştırıp özetletebilirsiniz..."></textarea>
 
                     <!-- Generate Summary CTA -->
-                    <button id="btn-summarize" onclick="generateSummary()" class="mt-4 w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 active:scale-[0.99] text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                    <button id="btn-summarize" onclick="generateSummary()"
+                        class="mt-4 w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 active:scale-[0.99] text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
                         <span>✨ Generate English Academic Summary</span>
                     </button>
@@ -324,7 +272,7 @@
             <!-- Right Column: AI Study Notes & Export (6 cols) -->
             <div class="lg:col-span-6 flex flex-col gap-6">
                 <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col h-full">
-
+                    
                     <!-- Section Header & Action Buttons -->
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
                         <div class="flex items-center gap-2.5">
@@ -334,17 +282,23 @@
 
                         <!-- Export Toolbar -->
                         <div class="flex items-center gap-1.5">
-                            <button onclick="copyStudyNotes()" id="btn-copy" disabled class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 transition-all cursor-not-allowed" title="Notları Kopyala">
+                            <button onclick="copyStudyNotes()" id="btn-copy" disabled
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 transition-all cursor-not-allowed"
+                                title="Notları Kopyala">
                                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                                 <span>Kopyala</span>
                             </button>
 
-                            <button onclick="downloadMarkdown()" id="btn-download" disabled class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 transition-all cursor-not-allowed" title="Markdown (.md) İndir">
+                            <button onclick="downloadMarkdown()" id="btn-download" disabled
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 transition-all cursor-not-allowed"
+                                title="Markdown (.md) İndir">
                                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                                 <span>.MD İndir</span>
                             </button>
 
-                            <button onclick="exportToNotion()" id="btn-notion" disabled class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 transition-all cursor-not-allowed" title="Notion'a Gönder">
+                            <button onclick="exportToNotion()" id="btn-notion" disabled
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 transition-all cursor-not-allowed"
+                                title="Notion'a Gönder">
                                 <i data-lucide="send" class="w-3.5 h-3.5"></i>
                                 <span>Notion</span>
                             </button>
@@ -353,7 +307,7 @@
 
                     <!-- Summary Output Container -->
                     <div class="relative flex-1 min-h-[420px] rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 overflow-y-auto">
-
+                        
                         <!-- Empty State -->
                         <div id="summary-empty" class="h-full flex flex-col items-center justify-center text-center px-4 py-12">
                             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-3">
@@ -403,15 +357,16 @@
             <div class="space-y-3.5">
                 <div>
                     <label class="block text-xs font-semibold mb-1.5">Notion Integration Token</label>
-                    <input type="password" id="notion-token" placeholder="secret_..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="password" id="notion-token" placeholder="secret_..." 
+                        class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold mb-1.5">Notion Database ID</label>
-                    <input type="text" id="notion-db-id" placeholder="314dbba7-efa0-803f-..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="text" id="notion-db-id" placeholder="314dbba7-efa0-803f-..." 
+                        class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
-                    <strong>Not:</strong> Tarayıcı güvenlik kuralları (CORS) nedeniyle doğrudan tarayıcıdan Notion API'ye yapılan istekler engellenebilir. Eğer CORS hatası alırsanız <strong>".MD İndir"</strong> veya <strong>"Kopyala"</strong> butonunu
-                    kullanarak tek tıkla Notion sayfasına yapıştırabilirsiniz.
+                    <strong>Not:</strong> Tarayıcı güvenlik kuralları (CORS) nedeniyle doğrudan tarayıcıdan Notion API'ye yapılan istekler engellenebilir. Eğer CORS hatası alırsanız <strong>".MD İndir"</strong> veya <strong>"Kopyala"</strong> butonunu kullanarak tek tıkla Notion sayfasına yapıştırabilirsiniz.
                 </div>
             </div>
 
@@ -471,7 +426,6 @@
 
         // Update word count on input
         transcriptBox.addEventListener('input', updateWordCount);
-
         function updateWordCount() {
             const text = transcriptBox.value.trim();
             const count = text ? text.split(/\s+/).length : 0;
@@ -482,7 +436,7 @@
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-
+            
             const colors = {
                 success: 'bg-emerald-600 text-white border-emerald-500',
                 error: 'bg-red-600 text-white border-red-500',
@@ -492,7 +446,7 @@
 
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
             toast.innerHTML = `<span>${message}</span>`;
-
+            
             container.appendChild(toast);
             requestAnimationFrame(() => {
                 toast.classList.remove('translate-y-2', 'opacity-0');
@@ -514,7 +468,7 @@
             canvas.width = canvas.parentElement.clientWidth;
             canvas.height = canvas.parentElement.clientHeight;
 
-            audioContext = new(window.AudioContext || window.webkitAudioContext)();
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
             const source = audioContext.createMediaStreamSource(stream);
             analyser = audioContext.createAnalyser();
             analyser.fftSize = 128;
@@ -535,7 +489,7 @@
 
                 for (let i = 0; i < bufferLength; i++) {
                     const barHeight = (dataArray[i] / 255) * (canvas.height * 0.85);
-
+                    
                     const gradient = ctx.createLinearGradient(0, canvas.height - barHeight, 0, canvas.height);
                     gradient.addColorStop(0, '#6366f1');
                     gradient.addColorStop(1, '#a855f7');
@@ -568,9 +522,7 @@
 
             try {
                 // Request Microphone Access
-                audioStream = await navigator.mediaDevices.getUserMedia({
-                    audio: true
-                });
+                audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 isRecording = true;
 
                 // UI Updates
@@ -603,9 +555,7 @@
                     if (e.data.size > 0) audioChunks.push(e.data);
                 };
                 mediaRecorder.onstop = () => {
-                    const audioBlob = new Blob(audioChunks, {
-                        type: 'audio/webm'
-                    });
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
                     const audioUrl = URL.createObjectURL(audioBlob);
                     const player = document.getElementById('audio-player');
                     player.src = audioUrl;
@@ -686,9 +636,7 @@
 
             // Stop Speech Recognition
             if (recognition) {
-                try {
-                    recognition.stop();
-                } catch (e) {}
+                try { recognition.stop(); } catch (e) {}
                 recognition = null;
             }
             interimBox.classList.add('hidden');
@@ -802,24 +750,16 @@ ${transcript}`;
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
             const payload = {
-                contents: [{
-                    parts: [{
-                        text: userPrompt
-                    }]
-                }],
+                contents: [{ parts: [{ text: userPrompt }] }],
                 systemInstruction: {
-                    parts: [{
-                        text: systemPrompt
-                    }]
+                    parts: [{ text: systemPrompt }]
                 }
             };
 
             try {
                 const response = await fetchWithBackoff(apiUrl, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
 
@@ -828,7 +768,7 @@ ${transcript}`;
                 }
 
                 const result = await response.json();
-                const generatedText = result ? .candidates ? .[0] ? .content ? .parts ? .[0] ? .text;
+                const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
 
                 if (!generatedText) {
                     throw new Error('Model boş yanıt döndürdü.');
@@ -888,9 +828,7 @@ ${transcript}`;
             const safeFilename = courseName.replace(/[^a-z0-9\-_]/gi, '_').toLowerCase() + '.md';
             const fullContent = `# ${courseName}\n*Date: ${new Date().toLocaleDateString()}*\n\n${rawMarkdownSummary}`;
 
-            const blob = new Blob([fullContent], {
-                type: 'text/markdown;charset=utf-8'
-            });
+            const blob = new Blob([fullContent], { type: 'text/markdown;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -940,34 +878,20 @@ ${transcript}`;
                         'Notion-Version': '2022-06-28'
                     },
                     body: JSON.stringify({
-                        parent: {
-                            database_id: dbId
-                        },
+                        parent: { database_id: dbId },
                         properties: {
-                            Name: {
-                                title: [{
-                                    text: {
-                                        content: courseName
-                                    }
-                                }]
-                            },
-                            Date: {
-                                date: {
-                                    start: new Date().toISOString().split('T')[0]
+                            Name: { title: [{ text: { content: courseName } }] },
+                            Date: { date: { start: new Date().toISOString().split('T')[0] } }
+                        },
+                        children: [
+                            {
+                                object: 'block',
+                                type: 'paragraph',
+                                paragraph: {
+                                    rich_text: [{ text: { content: rawMarkdownSummary.slice(0, 2000) } }]
                                 }
                             }
-                        },
-                        children: [{
-                            object: 'block',
-                            type: 'paragraph',
-                            paragraph: {
-                                rich_text: [{
-                                    text: {
-                                        content: rawMarkdownSummary.slice(0, 2000)
-                                    }
-                                }]
-                            }
-                        }]
+                        ]
                     })
                 });
 
@@ -985,5 +909,4 @@ ${transcript}`;
         }
     </script>
 </body>
-
 </html>
